@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jawatankuasa Kokurikulum 2027 · SMK Tengku Abdullah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --cyan:#22d3ee;
+  --violet:#a78bfa;
+  --gold:#fbbf24;
+  --pink:#f472b6;
+  --green:#34d399;
+  --red:#fb7185;
+  --blue:#60a5fa;
+  --bg:#050814;
+  --glass:rgba(255,255,255,.055);
+  --glass2:rgba(255,255,255,.09);
+  --line:rgba(255,255,255,.12);
+  --txt:#e8eefc;
+  --muted:#93a2c4;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:
+    radial-gradient(circle at 12% 8%, #16265f 0%, transparent 42%),
+    radial-gradient(circle at 88% 12%, #3d1157 0%, transparent 42%),
+    radial-gradient(circle at 50% 105%, #052b40 0%, transparent 52%),
+    #050814;
+  color:var(--txt);
+  min-height:100vh;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ===== 3D BACKGROUND CANVAS ===== */
+#bg{position:fixed;inset:0;z-index:0;display:block}
+
+/* ===== APP LAYOUT ===== */
+.app{
+  position:relative;z-index:2;
+  max-width:1360px;
+  margin:0 auto;
+  padding:38px 22px 80px;
+}
+
+/* ===== HEADER ===== */
+header{text-align:center;margin-bottom:22px;perspective:900px}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:7px 18px;border-radius:100px;
+  border:1px solid rgba(34,211,238,.35);
+  background:linear-gradient(135deg,rgba(34,211,238,.14),rgba(167,139,250,.14));
+  font-size:.7rem;font-weight:700;letter-spacing:.18em;
+  text-transform:uppercase;color:#b9e6f7;
+  box-shadow:0 0 26px rgba(34,211,238,.18);
+  animation:floaty 4s ease-in-out infinite;
+}
+.badge .pulse{
+  width:7px;height:7px;border-radius:50%;background:var(--cyan);
+  box-shadow:0 0 12px var(--cyan);
+  animation:pulse 1.8s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+h1{
+  margin:16px 0 8px;
+  font-size:clamp(1.75rem,5.2vw,3.4rem);
+  font-weight:800;
+  line-height:1.08;
+  letter-spacing:-.02em;
+  background:linear-gradient(100deg,#ffffff 0%,#7dd3fc 32%,#c4b5fd 62%,#fcd34d 92%);
+  background-size:220% auto;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:shine 9s linear infinite;
+  text-shadow:0 0 80px rgba(125,211,252,.25);
+}
+@keyframes shine{to{background-position:220% center}}
+
+.sub{
+  color:var(--muted);font-size:.95rem;font-weight:500;
+  letter-spacing:.02em;
+}
+.sub strong{color:#cfe6ff;font-weight:700}
+
+/* ===== PDF FACE LOADER BAR ===== */
+.face-bar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;
+  margin:18px auto 6px;
+  padding:10px 16px;
+  border-radius:16px;
+  background:rgba(15,23,42,.65);
+  border:1px solid rgba(56,189,248,.3);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 8px 30px rgba(0,0,0,.35);
+  max-width:780px;
+}
+.btn-pdf{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:9px 18px;border-radius:12px;
+  border:1px solid rgba(34,211,238,.55);
+  background:linear-gradient(135deg,rgba(34,211,238,.25),rgba(167,139,250,.25));
+  color:#fff;font-family:inherit;font-weight:700;font-size:.82rem;
+  cursor:pointer;transition:.25s;
+  box-shadow:0 0 20px rgba(34,211,238,.2);
+}
+.btn-pdf:hover{transform:translateY(-2px);box-shadow:0 0 28px rgba(34,211,238,.45);border-color:#22d3ee}
+.btn-pdf:active{transform:scale(.97)}
+.face-status{
+  font-size:.78rem;color:#9fd8f0;font-weight:600;
+}
+.face-status strong{color:#fcd34d}
+.btn-clear{
+  padding:7px 13px;border-radius:10px;border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.06);color:#cbd5e1;font-size:.74rem;font-weight:600;
+  cursor:pointer;font-family:inherit;transition:.2s;
+}
+.btn-clear:hover{background:rgba(251,113,133,.2);border-color:rgba(251,113,133,.5);color:#fff}
+
+.progress-wrap{
+  width:100%;height:5px;border-radius:5px;background:rgba(255,255,255,.08);
+  overflow:hidden;display:none;margin-top:4px;
+}
+.progress-bar{
+  height:100%;width:0%;border-radius:5px;
+  background:linear-gradient(90deg,var(--cyan),var(--violet),var(--gold));
+  transition:width .25s;
+}
+.drop-overlay{
+  position:fixed;inset:0;z-index:999;background:rgba(5,8,20,.82);
+  backdrop-filter:blur(8px);
+  display:none;place-items:center;pointer-events:none;
+}
+.drop-overlay.show{display:grid}
+.drop-box{
+  padding:36px 54px;border-radius:24px;border:2px dashed var(--cyan);
+  background:rgba(34,211,238,.1);text-align:center;font-size:1.2rem;font-weight:700;color:#fff;
+  box-shadow:0 0 60px rgba(34,211,238,.35);
+}
+
+/* ===== NAV ===== */
+.nav-wrap{position:relative;margin:20px 0 26px}
+.nav-wrap::after{
+  content:'';position:absolute;right:0;top:0;bottom:16px;width:60px;
+  background:linear-gradient(90deg,transparent,#050814);
+  pointer-events:none;border-radius:0 14px 14px 0;
+}
+.nav{
+  display:flex;gap:11px;overflow-x:auto;padding:6px 2px 16px;
+  scrollbar-width:none;
+}
+.nav::-webkit-scrollbar{display:none}
+.tab{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:9px;
+  padding:12px 20px;border-radius:14px;
+  border:1px solid var(--line);
+  background:var(--glass);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  color:var(--muted);font-family:inherit;font-weight:600;font-size:.85rem;
+  cursor:pointer;white-space:nowrap;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,color .3s,border-color .3s,background .3s;
+  transform-style:preserve-3d;
+  position:relative;overflow:hidden;
+}
+.tab .ico{font-size:1.05rem;filter:drop-shadow(0 0 6px rgba(34,211,238,.5))}
+.tab::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(34,211,238,.25),rgba(167,139,250,.25));
+  opacity:0;transition:opacity .35s;
+}
+.tab:hover{transform:translateY(-4px) rotateX(8deg);color:#fff;border-color:rgba(34,211,238,.45);box-shadow:0 14px 34px rgba(34,211,238,.2)}
+.tab:hover::before{opacity:1}
+.tab.active{
+  color:#fff;border-color:rgba(34,211,238,.65);
+  box-shadow:0 0 0 1px rgba(34,211,238,.3),0 16px 42px rgba(34,211,238,.26);
+  transform:translateY(-2px);
+}
+.tab.active::before{opacity:1}
+.tab span.lbl{position:relative;z-index:1}
+
+/* ===== SECTION HEAD ===== */
+.sec-head{
+  display:flex;align-items:center;gap:16px;
+  margin:6px 0 26px;padding-left:4px;
+  animation:secIn .55s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes secIn{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+.sec-icon{
+  width:56px;height:56px;flex:0 0 auto;
+  display:grid;place-items:center;
+  font-size:1.55rem;border-radius:18px;
+  background:linear-gradient(145deg,rgba(34,211,238,.2),rgba(167,139,250,.2));
+  border:1px solid rgba(34,211,238,.35);
+  box-shadow:0 10px 30px rgba(34,211,238,.18),inset 0 1px 0 rgba(255,255,255,.22);
+  transform:rotateY(-12deg) rotateX(6deg);
+}
+.sec-head h2{
+  font-size:clamp(1.15rem,2.6vw,1.65rem);font-weight:800;letter-spacing:-.01em;
+}
+.sec-head p{color:var(--muted);font-size:.83rem;font-weight:500;margin-top:3px}
+
+/* ===== GRID ===== */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(285px,1fr));
+  gap:18px;
+  perspective:1500px;
+}
+
+/* ===== 3D CARDS ===== */
+.card3d{
+  position:relative;
+  border-radius:20px;
+  border:1px solid var(--line);
+  background:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.022));
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  padding:20px;
+  transform-style:preserve-3d;
+  transition:transform .38s cubic-bezier(.2,.8,.2,1),box-shadow .38s,border-color .38s;
+  will-change:transform;
+  box-shadow:0 10px 30px rgba(0,0,0,.32);
+  animation:popIn .55s cubic-bezier(.2,.8,.2,1) backwards;
+  overflow:hidden;
+}
+@keyframes popIn{
+  from{opacity:0;transform:translateY(28px) rotateX(-16deg) scale(.94)}
+  to{opacity:1;transform:none}
+}
+.card3d::after{
+  content:'';position:absolute;inset:0;border-radius:20px;pointer-events:none;
+  background:radial-gradient(340px circle at var(--mx,50%) var(--my,0%),rgba(34,211,238,.16),transparent 62%);
+  opacity:0;transition:opacity .4s;
+}
+.card3d:hover{border-color:rgba(34,211,238,.5);box-shadow:0 26px 60px rgba(34,211,238,.22)}
+.card3d:hover::after{opacity:1}
+
+/* ===== AVATAR / REALISTIC FACE ===== */
+.avatar-wrap{
+  position:relative;flex:0 0 auto;
+  display:grid;place-items:center;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 25%, rgba(56,189,248,.32), rgba(15,23,42,.85));
+  border:2px solid rgba(56,189,248,.55);
+  box-shadow:0 0 18px rgba(34,211,238,.32), inset 0 0 12px rgba(0,0,0,.5);
+  overflow:hidden;
+  cursor:pointer;
+  transition:transform .25s,border-color .25s,box-shadow .25s;
+}
+.avatar-wrap:hover{transform:scale(1.06);border-color:var(--gold);box-shadow:0 0 24px rgba(251,191,36,.45)}
+.avatar-wrap img{
+  width:100%;height:100%;object-fit:cover;object-position:center 22%;
+  display:block;filter:contrast(1.06) saturate(1.08) brightness(1.03);
+  border-radius:50%;
+}
+.avatar-fallback{
+  font-weight:800;color:#cfe6ff;letter-spacing:.02em;
+  text-transform:uppercase;user-select:none;
+  text-shadow:0 1px 4px rgba(0,0,0,.6);
+}
+
+/* Role card portrait */
+.role-card{display:flex;flex-direction:column;gap:12px;min-height:150px;justify-content:center}
+.role-top{display:flex;align-items:center;gap:14px;transform:translateZ(16px)}
+.role-avatar{width:78px;height:78px;font-size:1.25rem;border-width:2.5px}
+.role-meta{display:flex;flex-direction:column;gap:4px;min-width:0}
+.role-tag{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:.64rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+  color:#7dd3fc;
+}
+.role-tag::before{
+  content:'';width:14px;height:2px;border-radius:2px;flex:0 0 auto;
+  background:linear-gradient(90deg,var(--cyan),var(--violet));
+}
+.role-name{
+  font-size:.98rem;font-weight:700;line-height:1.3;color:#fff;
+}
+.role-note{
+  font-size:.73rem;font-weight:600;color:var(--muted);
+  padding:4px 10px;border-radius:8px;align-self:flex-start;
+  background:rgba(167,139,250,.14);border:1px solid rgba(167,139,250,.26);
+  transform:translateZ(14px);
+}
+
+/* Unit card */
+.unit-card{display:flex;flex-direction:column;gap:13px}
+.unit-head{display:flex;align-items:center;justify-content:space-between;gap:10px;transform:translateZ(20px)}
+.unit-name{
+  font-size:.98rem;font-weight:800;letter-spacing:.04em;color:#fff;
+  background:linear-gradient(90deg,#7dd3fc,#c4b5fd);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.pill{
+  font-size:.66rem;font-weight:800;letter-spacing:.06em;
+  padding:4px 10px;border-radius:100px;
+  background:rgba(34,211,238,.15);border:1px solid rgba(34,211,238,.34);
+  color:#a5e9fb;white-space:nowrap;
+}
+.people{list-style:none;display:flex;flex-direction:column;gap:7px;max-height:270px;overflow-y:auto;padding-right:5px}
+.people::-webkit-scrollbar{width:4px}
+.people::-webkit-scrollbar-track{background:rgba(255,255,255,.05);border-radius:4px}
+.people::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--cyan),var(--violet));border-radius:4px}
+.people li{
+  display:flex;align-items:center;gap:9px;
+  font-size:.79rem;font-weight:500;color:#b7c6e4;line-height:1.3;
+  padding:5px 8px;border-radius:10px;
+  transition:background .25s,color .25s,transform .25s;
+}
+.people li:hover{background:rgba(255,255,255,.08);color:#fff;transform:translateX(4px)}
+.people li.ketua{
+  color:#fff;font-weight:700;
+  background:rgba(34,211,238,.12);
+  border:1px solid rgba(34,211,238,.25);
+}
+.people .mini-avatar{
+  width:32px;height:32px;font-size:.68rem;border-width:1.5px;
+  border-color:rgba(255,255,255,.25);
+}
+.people li.ketua .mini-avatar{
+  width:40px;height:40px;font-size:.78rem;
+  border-color:var(--gold);
+  box-shadow:0 0 14px rgba(251,191,36,.45);
+}
+.pname{flex:1;min-width:0}
+.kbadge{
+  margin-left:auto;font-size:.58rem;font-weight:800;letter-spacing:.08em;
+  padding:2px 7px;border-radius:6px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--gold),#f97316);
+  color:#231400;box-shadow:0 0 14px rgba(251,191,36,.45);
+}
+
+/* Team card */
+.team-card{display:flex;flex-direction:column;gap:12px;padding-top:24px}
+.team-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:5px;border-radius:20px 20px 0 0;
+}
+.team-biru::before{background:linear-gradient(90deg,#3b82f6,#22d3ee)}
+.team-hijau::before{background:linear-gradient(90deg,#10b981,#a3e635)}
+.team-kuning::before{background:linear-gradient(90deg,#fbbf24,#f97316)}
+.team-merah::before{background:linear-gradient(90deg,#ef4444,#f472b6)}
+.team-biru{box-shadow:0 10px 30px rgba(59,130,246,.2)}
+.team-hijau{box-shadow:0 10px 30px rgba(16,185,129,.2)}
+.team-kuning{box-shadow:0 10px 30px rgba(251,191,36,.2)}
+.team-merah{box-shadow:0 10px 30px rgba(239,68,68,.2)}
+.team-name{font-size:1.02rem;font-weight:800;letter-spacing:.03em;color:#fff;transform:translateZ(20px)}
+.leader-row{
+  display:flex;align-items:center;gap:10px;font-size:.78rem;
+  padding:8px 10px;border-radius:12px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.11);
+  transform:translateZ(12px);
+}
+.leader-avatar{width:46px;height:46px;font-size:.85rem;border-width:2px}
+.leader-row .lbl{
+  font-size:.58rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  color:#7dd3fc;display:block;margin-bottom:2px;
+}
+.leader-row .val{color:#e8eefc;font-weight:600;line-height:1.25;display:block}
+
+/* ===== FOOTER ===== */
+footer{
+  margin-top:52px;text-align:center;
+  padding-top:26px;border-top:1px solid rgba(255,255,255,.08);
+  color:var(--muted);font-size:.78rem;font-weight:500;letter-spacing:.03em;
+}
+footer strong{color:#9fd8f0;font-weight:700}
+
+/* ===== TOAST ===== */
+.toast{
+  position:fixed;bottom:24px;right:24px;z-index:1000;
+  padding:12px 18px;border-radius:14px;
+  background:rgba(15,23,42,.92);border:1px solid rgba(34,211,238,.5);
+  color:#e8eefc;font-size:.82rem;font-weight:600;
+  box-shadow:0 12px 36px rgba(0,0,0,.5);
+  transform:translateY(20px);opacity:0;pointer-events:none;
+  transition:.3s;
+}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:640px){
+  .app{padding:24px 14px 54px}
+  .grid{grid-template-columns:1fr;gap:14px}
+  .sec-icon{width:46px;height:46px;font-size:1.25rem;border-radius:15px}
+  .tab{padding:10px 15px;font-size:.78rem}
+  .people{max-height:220px}
+  .role-avatar{width:66px;height:66px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+
+<div class="drop-overlay" id="dropOverlay">
+  <div class="drop-box">📄 Lepaskan fail <span style="color:#22d3ee">crta tes.pdf</span> untuk memasukkan wajah realistik</div>
+</div>
+
+<div class="app">
+
+  <header>
+    <div class="badge"><span class="pulse"></span> SMK TENGKU ABDULLAH</div>
+    <h1>JAWATANKUASA KOKURIKULUM 2027</h1>
+    <p class="sub">Infografik Interaktif <strong>3D</strong> · Pengurusan Kokurikulum · Wajah Realistik</p>
+
+    <div class="face-bar">
+      <button class="btn-pdf" id="btnLoadPdf">📄 Muat PDF Wajah (crta tes.pdf)</button>
+      <input type="file" id="pdfInput" accept="application/pdf,.pdf" style="display:none">
+      <span class="face-status" id="faceStatus">Belum muat PDF · Klik avatar untuk tukar foto manual</span>
+      <button class="btn-clear" id="btnClearFaces" title="Padam cache wajah">🗑 Reset Wajah</button>
+      <div class="progress-wrap" id="progressWrap"><div class="progress-bar" id="progressBar"></div></div>
+    </div>
+  </header>
+
+  <div class="nav-wrap">
+    <nav class="nav" id="nav"></nav>
+  </div>
+
+  <main id="content"></main>
+
+  <footer>
+    <strong>SMK Tengku Abdullah</strong> · Pengurusan Kokurikulum 2027<br>
+    <span id="statLine"></span>
+  </footer>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+/* =========================================================
+   1) DATA JAWATANKUASA KOKURIKULUM 2027
+   ========================================================= */
+const SECTIONS = [
+{
+  id:'jk', icon:'🏛️', title:'Jawatankuasa Kokurikulum',
+  sub:'Barisan kepimpinan tertinggi · 2027', type:'roles',
+  items:[
+    {role:'Pengerusi', name:'Mohd Shahir bin Seni', note:'Pengetua'},
+    {role:'Timbalan Pengerusi', name:'Zulkarnain bin Jamaluddin', note:'GPK Kokurikulum'},
+    {role:'Naib Pengerusi I', name:'Azizah binti Mustaffa', note:'GPK Pentadbiran / Kurikulum'},
+    {role:'Naib Pengerusi II', name:'Lela Murad bin Abd Rahman', note:'GPK Hal Ehwal Murid'},
+    {role:'Naib Pengerusi III', name:'Shafezan Hamidi bin Abd Hamid', note:'GPK Tingkatan Enam'},
+    {role:'Naib Pengerusi IV', name:'Muhamad Azrin bin Bahari', note:'GPK Pendidikan Khas'},
+    {role:'Ketua Penyelaras', name:'Khairul Rulam bin Mohd Yakzan', note:'GKMP Sains dan Matematik'},
+    {role:'Ketua Penyelaras', name:'Zainarita binti Zainal Abiddin', note:'GKMP Kemanusiaan'},
+    {role:'Ketua Penyelaras', name:'Izawati binti Che Azit', note:'GKMP Teknologi dan Vokasional'},
+    {role:'Ketua Penyelaras', name:'Mohd Khadri bin Mohd Tahir', note:'GKMP Bahasa'}
+  ]
+},
+{
+  id:'ahli', icon:'📋', title:'Ahli Jawatankuasa',
+  sub:'Setiausaha, penyelaras & ahli', type:'roles',
+  items:[
+    {role:'Setiausaha Kokurikulum', name:'Mohd Faidie Azuan bin Idris'},
+    {role:'Penolong Setiausaha Kokurikulum', name:'Muhammad Amri bin Hussain'},
+    {role:'Penyelaras Kokurikulum Tingkatan Enam', name:'Zabariah binti Salleh'},
+    {role:'Penyelaras Sites Kokurikulum', name:'Khalisah Athirah binti Khamizan'},
+    {role:'Setiausaha Sukan', name:'Fakhrul Asyran bin Sa\u2019adon @ Sa\u2019adan'},
+    {role:'Penolong Setiausaha Sukan', name:'Nur Faidzah binti Ahmad'},
+    {role:'Penyelaras Badan Uniform', name:'Ema Farina binti Hasme'},
+    {role:'Penyelaras Persatuan dan Kelab', name:'Siti Asmaa binti Abdullah'},
+    {role:'Penyelaras Sukan dan Permainan', name:'Wan Fatihah binti Wan Hussin'},
+    {role:'Setiausaha Koperasi', name:'Norbaizura binti Mustaffa Kamal'},
+    {role:'Penyelaras PAJSK', name:'Syarifah Ikhmar Nazifah binti Syed Abdul Rahman'},
+    {role:'Penyelaras Media dan Publisiti', name:'Mohd Kashfi bin Awang @ Shapiea'},
+    {role:'Penyelaras Kebitaraan Sekolah', name:'Zainarita binti Zainal Abiddin'},
+    {role:'Ahli Jawatankuasa', name:'Semua Ketua Guru Penasihat'}
+  ]
+},
+{
+  id:'pajsk', icon:'📊', title:'Unit PAJSK',
+  sub:'Pentaksiran Aktiviti Jasmani, Sukan & Kokurikulum', type:'roles',
+  items:[
+    {role:'Setiausaha', name:'Syarifah Ikhmar Nazifah binti Syed Abdul Rahman'},
+    {role:'Penolong Setiausaha', name:'Muhammad Amri bin Hussain'},
+    {role:'Penyelaras Tingkatan Satu', name:'Norhuda Ashikin binti Ahmad'},
+    {role:'Penyelaras Tingkatan Dua', name:'Ema Farina binti Hasma'},
+    {role:'Penyelaras Tingkatan Tiga', name:'Khalisah Athirah binti Khamizan'},
+    {role:'Penyelaras Tingkatan Empat', name:'Nur Amalina binti Ishak'},
+    {role:'Penyelaras Tingkatan Lima', name:'Sohana binti Selamat'},
+    {role:'Penyelaras KPKP', name:'Noor Diana binti Mokhtar'},
+    {role:'Penyelaras Tingkatan Enam', name:'Hanzah binti Musa'},
+    {role:'Ahli Jawatankuasa', name:'Semua Guru Kelas'}
+  ]
+},
+{
+  id:'uniform', icon:'🎖️', title:'Badan Uniform',
+  sub:'9 unit beruniform · Guru penasihat', type:'units',
+  items:[
+    {unit:'BOMBA', people:['Abdul Kadir bin Hassan','Mohd Hasrulamri bin Dollah','Nor Sumaiyah binti Muhamad','Norhuda Ashikin binti Ahmad','Nur Amalina binti Ishak','Nurul Shafiqah binti Roslan','Siti Asmaa binti Abdullah','Siti Norazean binti Mohd Puzi','Tuan Nur Amalina binti Tuan Lah']},
+    {unit:'BRIGED BAKTI', people:['Azlina binti Ismail','Zaitisafina binti Che Zainol','Mohd Hamdan bin Ismail','Samrah binti Abdul Karim','Syahidatul Akmal binti Mahmood']},
+    {unit:'BSMM', people:['Noor Syakirah binti Mohamed','Norbaizura binti Mustaffa Kamal','Mohd Kashfi bin Awang @ Shapiea','Ibrahim bin Abdul Jalil','Lim Kar Poh','Amirah Haizum binti Ahmad Nordin','Mazni binti Mohd Azmi','Syarifah Ikhmar Nazifah binti Syed Abdul Rahman']},
+    {unit:'KASPA', people:['Nor Farizal bin Abu Bakar','Mohd Khadri bin Mohd Tahir','Mohd Hazren bin Amran','Anis Ainna binti Mat Ropi','Rohayana bt Hussain','Rozaimah binti Ab. Rani Zainuddin','Siti Nur Najiha binti Mat Isa','Zalilah binti Othman']},
+    {unit:'KRS', people:['Ainul Murnirah binti A Aziz','Khairul Rulam bin Mohd Yakzan','Ayubdin bin Yusuf','Khalisah Athirah binti Khamizan','Nor Rashidah binti Mokhtar','Nur Izzah Mardhiah binti Mahmod','Noor Hidayah binti Abu Hanapiah']},
+    {unit:'PANDU PUTERI', people:['Suriani binti Yusof','Aminah binti Omar','Azuraini binti Ismail @ Abdul Aziz','Marzieyana binti Abdul Manan','Nur Faidzah binti Ahmad','Nurul Asyikin binti Mohammad','Salwani binti Khalid','Zawani Anis binti Ismail']},
+    {unit:'PENGAKAP', people:['Norazam binti Abd Razak','Zainarita binti Zainal Abiddin','Mohd Hanafiyah bin Mohd','Mohd Koris bin Musa','Mohd Najib bin Awang Mahat','Nor Hidayah binti Al-Shaari','Norshafiza binti Osman','Syarifah Zaiton bt Syd Mohamad']},
+    {unit:'POLIS', people:['Muhammad Khairul bin Abdul Kadir','Wan Nur Nabila Huda binti Wan Zawawi','Muhammad Amri bin Hussain','Nursyaheza binti Salidin','Siti Norazlin binti Mohamad Ali','Sohana binti Selamat','Wan Fatihah binti Wan Hussin']},
+    {unit:'PPIM', people:['Roslina binti Embong','Izawati binti Che Azit','Nahariah binti Ahmad','Noorzaini binti Awang Kechik','Nordila binti Saodi','Siti Zaleha binti Sh Othman','Ummikalsom binti Zakaria @ Daud']}
+  ]
+},
+{
+  id:'kelab', icon:'🎭', title:'Persatuan dan Kelab',
+  sub:'23 unit · Guru penasihat', type:'units',
+  items:[
+    {unit:'ALAM SEKITAR', people:['Noor Hidayah binti Abu Hanapiah','Nor Farizal bin Abu Bakar','Nurul Shafiqah binti Roslan']},
+    {unit:'BAHASA ARAB', people:['Ummikalsom binti Zakaria @ Daud','Nurul Izzah Mardhiah binti Mahmod']},
+    {unit:'BAHASA CINA', people:['Lim Kar Poh']},
+    {unit:'BAHASA INGGERIS', people:['Salwani binti Khalid','Mohd Khadri bin Mohd Tahir','Ainul Murnirah binti A Aziz','Azuraini binti Ismail @ Abdul Aziz']},
+    {unit:'BAHASA MELAYU', people:['Anis Ainna binti Mat Ropi','Amirah Haizum binti Ahmad Nordin','Muhammad Khairul bin Abdul Kadir','Nur Amalina binti Ishak','Rozaimah binti Ab. Rani Zainuddin']},
+    {unit:'DOKTOR MUDA', people:['Nurul Asyikin binti Mohammad','Khalisah Athirah binti Khamizan','Syarifah Zaiton bt Syd Mohamad','Norshafiza binti Osman']},
+    {unit:'GEOGRAFI', people:['Siti Zaleha binti Sh Othman','Mohd Hazren bin Amran']},
+    {unit:'KERJAYA', people:['Wan Nur Nabila Huda binti Wan Zawawi','Suriani binti Yusof']},
+    {unit:'KESELAMATAN JALAN RAYA', people:['Muhammad Amri bin Hussain','Ayubdin bin Yusuf','Fakhrul Asyran bin Sa\u2019adon @ Sa\u2019adan']},
+    {unit:'KOMPUTER', people:['Zaitisafina binti Che Zainol','Nursyaheza binti Salidin']},
+    {unit:'KOPERASI SEKOLAH', people:['Norbaizura binti Mustaffa Kamal','Zawani Anis binti Ismail','Noorzaini binti Awang Kechik']},
+    {unit:'PELABURAN BIJAK PNB', people:['Nor Sumaiyah binti Muhamad','Sohana binti Selamat']},
+    {unit:'PENCEGAHAN JENAYAH', people:['Nor Rashidah binti Mokhtar','Mohd Najib bin Awang Mahat','Syarifah Ikhmar Nazifah binti Syed Abdul Rahman']},
+    {unit:'PENDIDIKAN ISLAM', people:['Nor Hidayah binti Al-Shaari','Azlina binti Ismail','Roslina binti Embong','Samrah binti Abdul Karim','Zalilah binti Othman']},
+    {unit:'PENGGUNA', people:['Norhuda Ashikin binti Ahmad','Noor Syakirah binti Mohamed']},
+    {unit:'REKA BENTUK & TEKNOLOGI', people:['Mohd Hamdan bin Ismail','Mohd Koris bin Musa','Syahidatul Akmal binti Mahmood','Tuan Nur Amalina binti Tuan Lah']},
+    {unit:'ROBOTIK', people:['Mohd Hasrulamri bin Dollah','Ibrahim bin Abdul Jalil','Ema Farina binti Hasme']},
+    {unit:'RUKUN NEGARA', people:['Nahariah binti Ahmad','Wan Fatihah binti Wan Hussin']},
+    {unit:'SEJARAH', people:['Rohayana bt Hussain','Zainarita binti Zainal Abiddin','Abdul Kadir bin Hassan']},
+    {unit:'SENI TEATER & TARI', people:['Marzieyana binti Abdul Manan','Nur Faidzah binti Ahmad','Siti Norazlin binti Mohamad Ali']},
+    {unit:'SENI VISUAL', people:['Siti Norazean binti Mohd Puzi','Izawati binti Che Azit','Mohd Hanafiyah bin Mohd']},
+    {unit:'SPBT', people:['Nordila binti Saodi','Mazni binti Mohd Azmi','Siti Nur Najiha binti Mat Isa']},
+    {unit:'STEM', people:['Mohd Kashfi bin Awang @ Shapiea','Khairul Rulam bin Mohd Yakzan','Aminah binti Omar','Norazam binti Abd Razak']}
+  ]
+},
+{
+  id:'sukan', icon:'⚽', title:'Sukan dan Permainan',
+  sub:'13 unit sukan · Guru penasihat', type:'units',
+  items:[
+    {unit:'BADMINTON', people:['Khairul Rulam bin Mohd Yakzan','Lim Kar Poh','Mohd Koris bin Musa','Norazam binti Abd Razak','Siti Norazean binti Mohd Puzi','Siti Nur Najiha binti Mat Isa']},
+    {unit:'BOLA BALING', people:['Nur Amalina binti Ishak','Zaitisafina binti Che Zainol','Nor Rashidah binti Mokhtar','Nor Hidayah binti Al-Shaari','Nur Izzah Mardhiah binti Mahmod','Wan Nur Nabila Huda binti Wan Zawawi','Norshafiza binti Osman']},
+    {unit:'BOLA JARING', people:['Amirah Haizum binti Ahmad Nordin','Azuraini binti Ismail @ Abdul Aziz','Ema Farina binti Hasme','Khalisah Athirah binti Khamizan','Mazni binti Mohd Azmi','Salwani binti Khalid','Syahidatul Akmal binti Mahmood']},
+    {unit:'BOLA SEPAK', people:['Muhammad Amri bin Hussain','Nor Farizal bin Abu Bakar','Mohd Faidie Azuan bin Idris','Mohd Hanafiyah bin Mohd']},
+    {unit:'BOLA TAMPAR', people:['Ibrahim bin Abdul Jalil','Abdul Kadir bin Hassan','Ainul Murnirah binti A Aziz','Anis Ainna binti Mat Ropi','Nahariah binti Ahmad','Nordila binti Saodi','Rohayana bt Hussain']},
+    {unit:'BOLING', people:['Nursyaheza binti Salidin','Marzieyana binti Abdul Manan','Shafiza binti Abd Hamid','Siti Norazlin binti Mohamad Ali','Siti Zaleha binti Sh Othman','Suriani binti Yusof','Syazana binti Osman','Yahaslina binti Yaacob','Zabariah binti Salleh']},
+    {unit:'BOULES', people:['Zainarita binti Zainal Abiddin','Norbaizura binti Mustaffa Kamal','Norfazalillah binti Zakaria','Norhuda Ashikin binti Ahmad','Samrah binti Abdul Karim','Zawani Anis binti Ismail']},
+    {unit:'CATUR', people:['Aminah binti Omar','Noor Hidayah binti Abu Hanapiah','Izawati binti Che Azit','Roslina binti Embong','Ummikalsom binti Zakaria @ Daud']},
+    {unit:'HOKI', people:['Tuan Nur Amalina binti Tuan Lah','Muhammad Khairul bin Abdul Kadir','Noor Syakirah binti Mohamed','Nor Sumaiyah binti Muhamad','Nurul Asyikin binti Mohammad','Siti Asmaa binti Abdullah']},
+    {unit:'PING PONG', people:['Ayubdin bin Yusuf','Mohd Hasrulamri bin Dollah','Azlina binti Ismail','Noorzaini binti Awang Kechik','Zalilah binti Othman']},
+    {unit:'SEPAK TAKRAW', people:['Mohd Khadri bin Mohd Tahir','Mohd Hamdan bin Ismail','Mohd Kashfi bin Awang @ Shapiea','Mohd Hazren bin Amran']},
+    {unit:'SILAT', people:['Mohd Najib bin Awang Mahat','Rozaimah binti Ab. Rani Zainuddin','Sohana binti Selamat']},
+    {unit:'OLAHRAGA (TA NAIK PODIUM)', people:['Nur Faidzah binti Ahmad','Fakhrul Asyran bin Sa\u2019adon @ Sa\u2019adan','Mohd Faidie Azuan bin Idris','Muhammad Amri bin Hussain (Ekstra)','Muhammad Khairul bin Abdul Kadir (Ekstra)','Nor Farizal bin Abu Bakar (Ekstra)','Nurul Shafiqah binti Roslan','Nursalihah binti Ismail (Ekstra)','Siti Nur Najiha binti Mat Isa (Ekstra)','Syarifah Ikhmar Nazifah binti Syed Abdul Rahman','Syarifah Zaiton bt Syd Mohamad (Ekstra)','Syazana binti Osman (Ekstra)','Wan Nur Nabila Huda binti Wan Zawawi']}
+  ]
+},
+{
+  id:'rumah', icon:'🏠', title:'Rumah Sukan',
+  sub:'4 rumah · Penyelia, Ketua & guru penasihat', type:'teams',
+  items:[
+    {name:'BIRU (LAKSAMANA)', cls:'team-biru', penyelia:'Khairul Rulam bin Mohd Yakzan', ketua:'Mohd Hasrulamri bin Dollah',
+     people:['Ayub bin Abdul Rahim','Mohamed Iqbal bin Pi Husin (AKP)','Mohd Hamdan bin Ismail','Ainul Murnirah binti A Aziz','Azlina binti Ismail','Khalisah Athirah binti Khamizan','Khatijah binti Ali (AKP)','Lim Kar Poh','Mazni binti Mohd Azmi','Nora\u2019ainyati binti Abdul Latif','Nur Amalina binti Ishak','Nur Faqhisah binti Ibrahim (AKP)','Nursyaheza binti Salidin','Salwani binti Jusoh','Samrah binti Abdul Karim','Siti Asmaa binti Abdullah','Siti Norazean binti Mohd Puzi','Sohana binti Selamat','Syarifah Ikhmar Nazifah binti Syed Abdul Rahman','Syarifah Zaiton bt Syd Mohamad','Ummikalsom binti Zakaria @ Daud','Ummu Salamah binti Kamarul Baharin','Wan Norfarhana binti Wan Kamaruzaman','Yahaslina binti Yaacob','Zabariah binti Salleh']},
+    {name:'HIJAU (TEMENGGUNG)', cls:'team-hijau', penyelia:'Zainarita binti Zainal Abiddin', ketua:'Muhammad Amri bin Hussain',
+     people:['Abdul Kadir bin Hassan','Alias bin Adam (AKP)','Ayubdin bin Yusuf','Mohd Hanafiyah bin Mohd','Mohd Najib bin Awang Mahat','Ema Farina binti Hasme','Hanizah binti Musa','Nahariah binti Ahmad','Norfarhana binti Yusoff','Norbaizura binti Mustaffa Kamal','Nordila binti Saodi','Norida binti Mohd Rashid (AKP)','Nurul Asyikin binti Mohammad','Nurul Shafiqah binti Roslan','Roslina binti Embong','Salwani binti Khalid','Sharipah Zaherah binti Syed Hamid','Siti Norazlin binti Mohamad Ali','Siti Nur Najiha binti Mat Isa','Siti Solehah binti Sh Othman','Syazana binti Osman','Wan Fatihah binti Wan Hussin','Wan Nur Nabila Huda binti Wan Zawawi','Zawani Anis binti Ismail']},
+    {name:'KUNING (BENDAHARA)', cls:'team-kuning', penyelia:'Mohd Khadri bin Mohd Tahir', ketua:'Muhammad Khairul bin Abdul Kadir',
+     people:['Ibrahim bin Abdul Jalil','Mohd Kashfi bin Awang @ Shapiea','Wan Shaiful Iszuwadi bin Wan Ismail @ Wan Mohd Nor (AKP)','Anis Ainna binti Mat Ropi','Hanim binti Ismail','Haslima binti Samsudin (AKP)','Marzieyana binti Abdul Manan','Munirah binti Mohamad Taib','Noor Aini binti Azmi','Noor Hidayah binti Abu Hanapiah','Norhazimah binti Shobri','Nor Hidayah binti Al-Shaari','Nor Rashidah binti Mokhtar','Nor Sumaiyah binti Muhamad','Norhafizah binti Mohamad Sharid','Nur Izan binti Azis (AKP)','Shafiza binti Abd Hamid','Siti Nur Atirah binti Nordin','Siti Zaleha binti Sh Othman','Suhaila binti Ismail','Syahidatul Akmal binti Mahmood','Tuan Nur Amalina binti Tuan Lah','Zalilah binti Othman','Zamrah binti Hamdan (AKP)']},
+    {name:'MERAH (PANGLIMA)', cls:'team-merah', penyelia:'Izawati binti Che Azit', ketua:'Mohd Hazren bin Amran',
+     people:['Mohd Badri bin Abdullah','Mohd Koris bin Musa','Nor Farizal bin Abu Bakar','Aminah binti Omar','Amirah Haizum binti Ahmad Nordin','Azuraini binti Ismail @ Abdul Aziz','Faizatul Akmar binti Omar (AKP)','Noor Diana binti Mokhtar','Noor Syakirah binti Mohamed','Noorzaini binti Awang Kechik','Norakma binti Abdul Wahab','Norazam binti Abd Razak','Norfazalillah binti Zakaria','Norhazlira binti Mohamad Arof (AKP)','Norhuda Ashikin binti Ahmad','Norshafiza binti Osman','Nursalihah binti Ismail','Nur Izzah Mardhiah binti Mahmod','Nurshahriza Shazila binti Abdul Khalid','Rabiah binti Hassan (AKP)','Rohayana bt Hussain','Roazimah binti Ab. Rani Zainuddin','Suriani binti Yusof','Zaitisafina binti Che Zainol']}
+  ]
+},
+{
+  id:'koperasi', icon:'🛒', title:'Jawatankuasa Koperasi 2027',
+  sub:'Lembaga Koperasi Sekolah', type:'roles',
+  items:[
+    {role:'Pengerusi', name:'Mohd Shahir bin Seni', note:'Pengetua'},
+    {role:'Timbalan Pengerusi', name:'Zulkarnain bin Jamaluddin', note:'GPK Kokurikulum'},
+    {role:'Setiausaha', name:'Norbaizura binti Mustaffa Kamal'},
+    {role:'Penolong Setiausaha', name:'Tuan Nur Amalina binti Tuan Lah'},
+    {role:'Bendahari', name:'Zawani Anis binti Ismail'},
+    {role:'Penolong Bendahari', name:'Noorzaini binti Awang Kechik'},
+    {role:'Pengurus Jualan', name:'Zainarita binti Zainal Abiddin'},
+    {role:'Penolong Pengurus Jualan', name:'Syahidatul Akmal binti Mahmood'},
+    {role:'Ahli Jawatankuasa', name:'Muhammad Khairul bin Abdul Kadir'},
+    {role:'Ahli Jawatankuasa', name:'Rohayana bt Hussain'},
+    {role:'Juru Audit Dalaman', name:'Marzieyana binti Abdul Manan'}
+  ]
+}
+];
+
+/* =========================================================
+   2) FACE CACHE & MATCHING SYSTEM
+   ========================================================= */
+const FACE_CACHE_KEY = 'smkta_kokurikulum_faces_v1';
+let FACE_MAP = {};      // canonicalKey -> dataURL
+let RAW_FACE_MAP = {};  // normalizedPDFName -> dataURL
+
+/* Alias khas antara ejaan PDF dan senarai HTML */
+const NAME_ALIASES = {
+  'HANIZAH MUSA': 'Hanzah binti Musa',
+  'MOHD AMIRULLAH ABD RAHMAN': 'Muhamad Azrin bin Bahari',
+  'MUHAMAD AZRIN BAHA': 'Muhamad Azrin bin Bahari',
+  'EMA FARINA HASMEE': 'Ema Farina binti Hasme',
+  'EMA FARINA HASMA': 'Ema Farina binti Hasma',
+  'NUR SYAHEZA SALIDIN': 'Nursyaheza binti Salidin',
+  'FAKHRUL ASYRAN SA ADON SA ADAN': 'Fakhrul Asyran bin Sa\u2019adon @ Sa\u2019adan',
+  'ROZAIMAH AB RANI ZAINUDDIN': 'Rozaimah binti Ab. Rani Zainuddin',
+  'ROAZIMAH AB RANI ZAINUDDIN': 'Rozaimah binti Ab. Rani Zainuddin',
+  'MOHD KASHFI AWANG SHAPIEA': 'Mohd Kashfi bin Awang @ Shapiea',
+  'SYARIFAH ZAITON SYD MOHAMAD': 'Syarifah Zaiton bt Syd Mohamad',
+  'ROHAYANA HUSSAIN': 'Rohayana bt Hussain',
+  'ZAINARITA ZAINAL ABIDDIN': 'Zainarita binti Zainal Abiddin',
+  'AZURAINI ISMAIL ABDUL AZIZ': 'Azuraini binti Ismail @ Abdul Aziz',
+  'NOOR HIDAYAH ABU HANAPIAH': 'Noor Hidayah binti Abu Hanapiah',
+  'NUR FAIDZAH AHMAD': 'Nur Faidzah binti Ahmad',
+  'NORAINI AZMI': 'Noor Aini binti Azmi',
+  'NOR AINI AZMI': 'Noor Aini binti Azmi',
+  'MOHD NAJIB AWANG MAHAT': 'Mohd Najib bin Awang Mahat',
+  'WAN NUR NABILA HUDA WAN ZAWAWI': 'Wan Nur Nabila Huda binti Wan Zawawi',
+  'ANIS AINNA MAT ROPI': 'Anis Ainna binti Mat Ropi',
+  'NURUL ASYIKIN MOHAMMAD': 'Nurul Asyikin binti Mohammad',
+  'SITI ASMAA ABDULLAH': 'Siti Asmaa binti Abdullah',
+  'WAN FATIHAH WAN HUSSIN': 'Wan Fatihah binti Wan Hussin',
+  'KHALISAH ATHIRAH KHAMIZAN': 'Khalisah Athirah binti Khamizan',
+  'MOHD HASRULAMRI DOLLAH': 'Mohd Hasrulamri bin Dollah',
+  'MOHD FAIDIE AZUAN IDRIS': 'Mohd Faidie Azuan bin Idris',
+  'ZULKARNAIN JAMALUDDIN': 'Zulkarnain bin Jamaluddin',
+  'MOHD SHAHIR SENI': 'Mohd Shahir bin Seni',
+  'AZIZAH MUSTAFFA': 'Azizah binti Mustaffa',
+  'LELA MURAD ABD RAHMAN': 'Lela Murad bin Abd Rahman',
+  'SHAFEZAN HAMIDI ABD HAMID': 'Shafezan Hamidi bin Abd Hamid',
+  'KHAIRUL RULAM MOHD YAKZAN': 'Khairul Rulam bin Mohd Yakzan',
+  'IZAWATI CHE AZIT': 'Izawati binti Che Azit',
+  'MOHD KHADRI MOHD TAHIR': 'Mohd Khadri bin Mohd Tahir',
+  'NORBAIZURA MUSTAFFA KAMAL': 'Norbaizura binti Mustaffa Kamal',
+  'SYARIFAH IKHMAR NAZIFAH SYED ABDUL RAHMAN': 'Syarifah Ikhmar Nazifah binti Syed Abdul Rahman',
+  'ZABARIAH SALLEH': 'Zabariah binti Salleh',
+  'NORHUDA ASHIKIN AHMAD': 'Norhuda Ashikin binti Ahmad',
+  'NUR AMALINA ISHAK': 'Nur Amalina binti Ishak',
+  'SOHANA SELAMAT': 'Sohana binti Selamat',
+  'NOOR DIANA MOKHTAR': 'Noor Diana binti Mokhtar',
+  'ABDUL KADIR HASSAN': 'Abdul Kadir bin Hassan',
+  'NOR SUMAIYAH MUHAMAD': 'Nor Sumaiyah binti Muhamad',
+  'NURUL SHAFIQAH ROSLAN': 'Nurul Shafiqah binti Roslan',
+  'SITI NORAZEAN MOHD PUZI': 'Siti Norazean binti Mohd Puzi',
+  'TUAN NUR AMALINA TUAN LAH': 'Tuan Nur Amalina binti Tuan Lah',
+  'AZLINA ISMAIL': 'Azlina binti Ismail',
+  'ZAITIZAFINA CHE ZAINOL': 'Zaitisafina binti Che Zainol',
+  'ZAITISAFINA CHE ZAINOL': 'Zaitisafina binti Che Zainol',
+  'MOHD HAMDAN ISMAIL': 'Mohd Hamdan bin Ismail',
+  'SAMRAH ABDUL KARIM': 'Samrah binti Abdul Karim',
+  'SYAHIDATUL AKMAL MAHMOOD': 'Syahidatul Akmal binti Mahmood',
+  'NOOR SYAKIRAH MOHAMED': 'Noor Syakirah binti Mohamed',
+  'IBRAHIM ABDUL JALIL': 'Ibrahim bin Abdul Jalil',
+  'AMIRAH HAIZUM AHMAD NORDIN': 'Amirah Haizum binti Ahmad Nordin',
+  'MAZNI MOHD AZMI': 'Mazni binti Mohd Azmi',
+  'NOR FARIZAL ABU BAKAR': 'Nor Farizal bin Abu Bakar',
+  'MOHD HAZREN AMRAN': 'Mohd Hazren bin Amran',
+  'SITI NUR NAJIHA MAT ISA': 'Siti Nur Najiha binti Mat Isa',
+  'ZALILAH OTHMAN': 'Zalilah binti Othman',
+  'AINUL MURNIRAH A AZIZ': 'Ainul Murnirah binti A Aziz',
+  'AYUBDIN YUSUF': 'Ayubdin bin Yusuf',
+  'NOR RASHIDAH MOKHTAR': 'Nor Rashidah binti Mokhtar',
+  'NUR IZZAH MARDHIAH MAHMOD': 'Nur Izzah Mardhiah binti Mahmod',
+  'SURIANI YUSOF': 'Suriani binti Yusof',
+  'AMINAH OMAR': 'Aminah binti Omar',
+  'MARZIEYANA ABDUL MANAN': 'Marzieyana binti Abdul Manan',
+  'SALWANI KHALID': 'Salwani binti Khalid',
+  'ZAWANI ANIS ISMAIL': 'Zawani Anis binti Ismail',
+  'NORAZAM ABD RAZAK': 'Norazam binti Abd Razak',
+  'MOHD HANAFIYAH MOHD': 'Mohd Hanafiyah bin Mohd',
+  'MOHD KORIS MUSA': 'Mohd Koris bin Musa',
+  'NOR HIDAYAH AL SHAARI': 'Nor Hidayah binti Al-Shaari',
+  'NORSHAFIZA OSMAN': 'Norshafiza binti Osman',
+  'MUHAMMAD KHAIRUL ABDUL KADIR': 'Muhammad Khairul bin Abdul Kadir',
+  'SITI NORAZLIN MOHAMAD ALI': 'Siti Norazlin binti Mohamad Ali',
+  'ROSLINA EMBONG': 'Roslina binti Embong',
+  'NAHARIAH AHMAD': 'Nahariah binti Ahmad',
+  'NOORZAINI AWANG KECHIK': 'Noorzaini binti Awang Kechik',
+  'NORDILA SAODI': 'Nordila binti Saodi',
+  'SITI ZALEHA SH OTHMAN': 'Siti Zaleha binti Sh Othman',
+  'UMMIKALSOM ZAKARIA DAUD': 'Ummikalsom binti Zakaria @ Daud',
+  'NORFAZALILLAH ZAKARIA': 'Norfazalillah binti Zakaria',
+  'SHAFIZA ABD HAMID': 'Shafiza binti Abd Hamid',
+  'YAHASLINA YAACOB': 'Yahaslina binti Yaacob',
+  'SYAZANA OSMAN': 'Syazana binti Osman',
+  'NURSALIHAH ISMAIL': 'Nursalihah binti Ismail',
+  'SUHAILA ISMAIL': 'Suhaila binti Ismail',
+  'HAIZAN MOHD TEH': 'Haizan binti Mohd Teh',
+  'MASTURA AWANG NGAH': 'Mastura binti Awang Ngah'
+};
+
+function normName(s){
+  if(!s) return '';
+  return s.toUpperCase()
+    .replace(/\(.*?\)/g,' ')
+    .replace(/[’']/g,' ')
+    .replace(/@.*$/,' ')
+    .replace(/\b(BIN|BINTI|BT|B\.|A\/L|A\/P)\b/g,' ')
+    .replace(/[^A-Z]/g,' ')
+    .replace(/\s+/g,' ')
+    .trim();
+}
+
+function getInitials(name){
+  const clean = name.replace(/\(.*?\)/g,'').replace(/@.*$/,'').trim();
+  const parts = clean.split(/\s+/).filter(w=>!/^(BIN|BINTI|BT|B\.|A)$/i.test(w));
+  if(parts.length===0) return '?';
+  if(parts.length===1) return parts[0].slice(0,2).toUpperCase();
+  return (parts[0][0] + parts[parts.length-1][0]).toUpperCase();
+}
+
+function loadFaceCache(){
+  try{
+    const raw = localStorage.getItem(FACE_CACHE_KEY);
+    if(raw){
+      const data = JSON.parse(raw);
+      FACE_MAP = data.faceMap || {};
+      RAW_FACE_MAP = data.rawFaceMap || {};
+    }
+  }catch(e){ console.warn('Cache read error', e); }
+  updateFaceStatus();
+}
+
+function saveFaceCache(){
+  try{
+    localStorage.setItem(FACE_CACHE_KEY, JSON.stringify({
+      faceMap: FACE_MAP,
+      rawFaceMap: RAW_FACE_MAP
+    }));
+  }catch(e){ console.warn('Cache save error (quota?)', e); }
+}
+
+function findFaceForName(rawName){
+  if(!rawName) return null;
+  const cleanName = rawName.replace(/\(.*?\)/g,'').replace(/@.*$/,'').trim();
+  // 1. Exact key in FACE_MAP
+  if(FACE_MAP[rawName]) return FACE_MAP[rawName];
+  if(FACE_MAP[cleanName]) return FACE_MAP[cleanName];
+  // 2. Normalized lookup in FACE_MAP
+  const n = normName(cleanName);
+  if(FACE_MAP[n]) return FACE_MAP[n];
+  // 3. Alias
+  if(NAME_ALIASES[n]){
+    const target = NAME_ALIASES[n];
+    if(FACE_MAP[target]) return FACE_MAP[target];
+    if(FACE_MAP[normName(target)]) return FACE_MAP[normName(target)];
+  }
+  // 4. Search RAW_FACE_MAP
+  if(RAW_FACE_MAP[n]) return RAW_FACE_MAP[n];
+  // 5. Partial/fuzzy search in RAW_FACE_MAP keys
+  const rawKeys = Object.keys(RAW_FACE_MAP);
+  const tokens = n.split(' ').filter(t=>t.length>2);
+  if(tokens.length===0) return null;
+  let best = null, bestScore = 0;
+  for(const k of rawKeys){
+    const kTokens = k.split(' ').filter(Boolean);
+    let hit = 0;
+    for(const t of tokens){
+      if(kTokens.some(kt=>kt===t || kt.includes(t) || t.includes(kt))) hit++;
+    }
+    const score = hit / Math.max(tokens.length, kTokens.length);
+    if(score > bestScore){
+      bestScore = score;
+      best = RAW_FACE_MAP[k];
+    }
+  }
+  if(bestScore >= 0.62) return best;
+  return null;
+}
+
+function updateFaceStatus(){
+  const count = Object.keys(FACE_MAP).length;
+  const rawCount = Object.keys(RAW_FACE_MAP).length;
+  const el = document.getElementById('faceStatus');
+  if(count > 0 || rawCount > 0){
+    el.innerHTML = `✅ <strong>${Math.max(count, rawCount)}</strong> wajah realistik dimuatkan · Klik avatar untuk tukar foto`;
+  } else {
+    el.innerHTML = `Belum muat PDF · Klik avatar untuk tukar foto manual`;
+  }
+}
+
+/* =========================================================
+   3) RENDER UI DENGAN POTRET
+   ========================================================= */
+const navEl = document.getElementById('nav');
+const contentEl = document.getElementById('content');
+const statLine = document.getElementById('statLine');
+
+navEl.innerHTML = SECTIONS.map((s,i)=>`
+  <button class="tab ${i===0?'active':''}" data-id="${s.id}">
+    <span class="ico">${s.icon}</span><span class="lbl">${s.title}</span>
+  </button>
+`).join('');
+
+function avatarHTML(name, sizeClass){
+  const face = findFaceForName(name);
+  const initials = getInitials(name);
+  const safeName = name.replace(/"/g,'&quot;');
+  if(face){
+    return `<div class="avatar-wrap ${sizeClass}" data-name="${safeName}" title="${safeName}">
+      <img src="${face}" alt="${safeName}" loading="lazy">
+    </div>`;
+  }
+  return `<div class="avatar-wrap ${sizeClass}" data-name="${safeName}" title="${safeName}">
+    <span class="avatar-fallback">${initials}</span>
+  </div>`;
+}
+
+function peopleList(people){
+  return `<ul class="people">${people.map((p,i)=>`
+    <li class="${i===0?'ketua':''}">
+      ${avatarHTML(p, 'mini-avatar')}
+      <span class="pname">${p}</span>
+      ${i===0?'<span class="kbadge">K</span>':''}
+    </li>`).join('')}</ul>`;
+}
+
+function cardRoles(items){
+  return items.map((it,i)=>`
+    <div class="card3d role-card" style="animation-delay:${i*40}ms">
+      <div class="role-top">
+        ${avatarHTML(it.name, 'role-avatar')}
+        <div class="role-meta">
+          <div class="role-tag">${it.role}</div>
+          <div class="role-name">${it.name}</div>
+        </div>
+      </div>
+      ${it.note?`<div class="role-note">${it.note}</div>`:''}
+    </div>`).join('');
+}
+
+function cardUnits(items){
+  return items.map((it,i)=>`
+    <div class="card3d unit-card" style="animation-delay:${i*40}ms">
+      <div class="unit-head">
+        <h3 class="unit-name">${it.unit}</h3>
+        <span class="pill">${it.people.length} guru</span>
+      </div>
+      ${peopleList(it.people)}
+    </div>`).join('');
+}
+
+function cardTeams(items){
+  return items.map((it,i)=>`
+    <div class="card3d team-card ${it.cls}" style="animation-delay:${i*60}ms">
+      <div class="team-name">${it.name}</div>
+      <div class="leader-row">
+        ${avatarHTML(it.penyelia, 'leader-avatar')}
+        <div>
+          <span class="lbl">Penyelia</span>
+          <span class="val">${it.penyelia}</span>
+        </div>
+      </div>
+      <div class="leader-row">
+        ${avatarHTML(it.ketua, 'leader-avatar')}
+        <div>
+          <span class="lbl">Ketua</span>
+          <span class="val">${it.ketua}</span>
+        </div>
+      </div>
+      ${peopleList(it.people)}
+    </div>`).join('');
+}
+
+function renderSection(sec){
+  let body = '';
+  if(sec.type === 'roles') body = cardRoles(sec.items);
+  else if(sec.type === 'units') body = cardUnits(sec.items);
+  else body = cardTeams(sec.items);
+
+  contentEl.innerHTML = `
+    <div class="sec-head">
+      <div class="sec-icon">${sec.icon}</div>
+      <div>
+        <h2>${sec.title}</h2>
+        <p>${sec.sub}</p>
+      </div>
+    </div>
+    <div class="grid">${body}</div>
+  `;
+
+  bindTilt();
+  bindAvatarUpload();
+  updateStat(sec);
+}
+
+function updateStat(sec){
+  let txt = '';
+  if(sec.type === 'units'){
+    const total = sec.items.reduce((a,b)=>a+b.people.length,0);
+    txt = `${sec.items.length} unit · ${total} guru penasihat`;
+  } else if(sec.type === 'teams'){
+    const total = sec.items.reduce((a,b)=>a+b.people.length+2,0);
+    txt = `${sec.items.length} rumah sukan · ${total} guru terlibat`;
+  } else {
+    txt = `${sec.items.length} jawatan`;
+  }
+  statLine.textContent = txt;
+}
+
+/* ---- 3D TILT ---- */
+function bindTilt(){
+  document.querySelectorAll('.card3d').forEach(el=>{
+    el.addEventListener('mousemove', e=>{
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width  - .5;
+      const y = (e.clientY - r.top ) / r.height - .5;
+      el.style.transition = 'transform .12s linear, box-shadow .38s, border-color .38s';
+      el.style.transform =
+        `perspective(1000px) rotateY(${x*11}deg) rotateX(${-y*11}deg) translateZ(14px) scale(1.012)`;
+      el.style.setProperty('--mx', ((x+.5)*100)+'%');
+      el.style.setProperty('--my', ((y+.5)*100)+'%');
+    });
+    el.addEventListener('mouseleave', ()=>{
+      el.style.transition = 'transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .38s, border-color .38s';
+      el.style.transform = '';
+    });
+  });
+}
+
+/* ---- Manual avatar click upload ---- */
+function bindAvatarUpload(){
+  document.querySelectorAll('.avatar-wrap').forEach(el=>{
+    el.addEventListener('click', e=>{
+      e.stopPropagation();
+      const name = el.dataset.name;
+      if(!name) return;
+      const inp = document.createElement('input');
+      inp.type = 'file';
+      inp.accept = 'image/*';
+      inp.onchange = ()=>{
+        const f = inp.files[0];
+        if(!f) return;
+        const reader = new FileReader();
+        reader.onload = ()=>{
+          FACE_MAP[name] = reader.result;
+          FACE_MAP[normName(name)] = reader.result;
+          saveFaceCache();
+          updateFaceStatus();
+          const currentTab = document.querySelector('.tab.active');
+          const sec = SECTIONS.find(s=>s.id === currentTab.dataset.id);
+          renderSection(sec);
+          showToast(`📸 Foto dikemas kini untuk ${name}`);
+        };
+        reader.readAsDataURL(f);
+      };
+      inp.click();
+    });
+  });
+}
+
+/* ---- NAV EVENTS ---- */
+navEl.addEventListener('click', e=>{
+  const btn = e.target.closest('.tab');
+  if(!btn) return;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  const sec = SECTIONS.find(s=>s.id === btn.dataset.id);
+  renderSection(sec);
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+/* =========================================================
+   4) PDF AUTO FACE EXTRACTOR (crta tes.pdf)
+   ========================================================= */
+if (window.pdfjsLib) {
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+}
+
+const ROLE_KEYWORDS = [
+  'PENGERUSI','TIMBALAN','NAIB','SETIAUSAHA','PENYELARAS','GKMP','GPK','GURU',
+  'KETUA','PENGETUA','AHLI','BENDAHARI','PENGURUS','JURU','KAUNSELOR','PENOLONG',
+  'CARTA','ORGANISASI','JAWATANKUASA','BIDANG','KOKURIKULUM','KURIKULUM','SAINS',
+  'BAHASA','TEKNIK','VOKASIONAL','KEMANUSIAAN','MURID','TINGKATAN','ENAM','KHAS',
+  'SEKOLAH','MALAYSIA','SMK','TENGKU','ABDULLAH','MPV','PRODUKSI','REKA','TANDA',
+  '2026','2027','PENTADBIRAN','HEM','UNIT','KOPERASI','SUKAN','PERMAINAN','UNIFORM',
+  'PERSATUAN','KELAB','SITES','PAJSK','MEDIA','PUBLISITI','KEBITARAAN','PRT','AKP'
+];
+
+function looksLikePersonName(text){
+  const t = text.trim().toUpperCase();
+  if(t.length < 5) return false;
+  if(/^\d+$/.test(t)) return false;
+  const words = t.split(/\s+/);
+  if(words.length < 2) return false;
+  // Reject if contains explicit role words
+  for(const rk of ROLE_KEYWORDS){
+    if(new RegExp('\\b'+rk+'\\b').test(t) && !t.includes('BIN') && !t.includes('BINTI')) return false;
+    if(['GKMP','GPK','PENGETUA','PENGERUSI','SETIAUSAHA','PENYELARAS','KETUA','CARTA','BIDANG'].includes(rk) && t.includes(rk)) return false;
+  }
+  // Accept if contains BIN/BINTI/BT or @ or typical Malay/Chinese name patterns
+  if(/\b(BIN|BINTI|BT)\b/.test(t)) return true;
+  if(t.includes('@') && words.length >= 2) return true;
+  if(words.length >= 3 && /^[A-Z\s]+$/.test(t)) return true;
+  return false;
+}
+
+async function extractFacesFromPDF(file){
+  if(!window.pdfjsLib){
+    showToast('⚠️ PDF.js gagal dimuatkan. Periksa sambungan internet.');
+    return;
+  }
+  const progressWrap = document.getElementById('progressWrap');
+  const progressBar = document.getElementById('progressBar');
+  progressWrap.style.display = 'block';
+  progressBar.style.width = '5%';
+
+  const arrayBuffer = await file.arrayBuffer();
+  const pdf = await pdfjsLib.getDocument({data: arrayBuffer}).promise;
+  const totalPages = pdf.numPages;
+  let newFaces = 0;
+
+  for(let pageNum = 1; pageNum <= totalPages; pageNum++){
+    progressBar.style.width = Math.round((pageNum / totalPages) * 100) + '%';
+    await new Promise(r=>setTimeout(r, 20));
+
+    const page = await pdf.getPage(pageNum);
+    const viewport = page.getViewport({scale: 2.0});
+
+    // Render halaman ke canvas offscreen
+    const canvas = document.createElement('canvas');
+    canvas.width = viewport.width;
+    canvas.height = viewport.height;
+    const ctx = canvas.getContext('2d');
+    await page.render({canvasContext: ctx, viewport}).promise;
+
+    const textContent = await page.getTextContent();
+    const items = textContent.items.filter(it => it.str && it.str.trim().length > 1);
+
+    // Kelompokkan item teks mengikut baris Y
+    const lines = [];
+    for(const it of items){
+      const tr = pdfjsLib.Util.transform(viewport.transform, it.transform);
+      const x = tr[4], y = tr[5];
+      const str = it.str.trim();
+      let found = lines.find(l => Math.abs(l.y - y) < 7);
+      if(!found){
+        found = {y, parts: []};
+        lines.push(found);
+      }
+      found.parts.push({x, str, width: (it.width || str.length*7) * viewport.scale});
+    }
+
+    for(const line of lines){
+      line.parts.sort((a,b)=>a.x - b.x);
+      // Gabungkan bahagian pada baris yang sama
+      let combined = '';
+      let prevEndX = -999;
+      let minX = line.parts[0].x;
+      let maxX = line.parts[0].x + line.parts[0].width;
+      for(const p of line.parts){
+        if(p.x - prevEndX > 35 && combined.length > 0) combined += ' ';
+        combined += p.str + ' ';
+        prevEndX = p.x + p.width;
+        minX = Math.min(minX, p.x);
+        maxX = Math.max(maxX, p.x + p.width);
+      }
+      combined = combined.replace(/\s+/g,' ').trim();
+
+      if(!looksLikePersonName(combined)) continue;
+
+      const centerX = (minX + maxX) / 2;
+      const textBaselineY = line.y;
+      const textWidth = Math.max(maxX - minX, 110);
+
+      // Bahagian potret berada terus di atas pil nama
+      // Saiz kotak potret
+      const cropW = Math.min(Math.max(textWidth * 0.92, 118), 175);
+      const cropH = cropW * 1.12;
+      const cropX = centerX - cropW / 2;
+      const cropY = textBaselineY - cropH - 32; // 32px untuk tinggi pil ungu/putih
+
+      if(cropX < -20 || cropY < -20 || cropX + cropW > canvas.width + 20) continue;
+
+      // Cipta potret 180x180 dengan latar lutsinar lembut
+      const outSize = 180;
+      const outCanvas = document.createElement('canvas');
+      outCanvas.width = outSize;
+      outCanvas.height = outSize;
+      const octx = outCanvas.getContext('2d');
+
+      octx.drawImage(
+        canvas,
+        Math.max(0, cropX), Math.max(0, cropY), cropW, cropH,
+        0, 0, outSize, outSize
+      );
+
+      // Buang latar belakang putih di bahagian tepi (soft edge)
+      const imgData = octx.getImageData(0, 0, outSize, outSize);
+      const d = imgData.data;
+      const cx = outSize / 2, cy = outSize * 0.46;
+      for(let y = 0; y < outSize; y++){
+        for(let x = 0; x < outSize; x++){
+          const idx = (y * outSize + x) * 4;
+          const r = d[idx], g = d[idx+1], b = d[idx+2];
+          const dist = Math.hypot(x - cx, y - cy) / (outSize * 0.5);
+          // Putih terang berhampiran tepi dipadam
+          if(r > 236 && g > 236 && b > 236 && dist > 0.62){
+            d[idx+3] = 0;
+          } else if(dist > 0.88){
+            // Lingkaran lembut di pinggir luar
+            const fade = Math.max(0, 1 - (dist - 0.88) / 0.14);
+            d[idx+3] = Math.min(d[idx+3], Math.round(255 * fade));
+          }
+        }
+      }
+      octx.putImageData(imgData, 0, 0);
+
+      const dataUrl = outCanvas.toDataURL('image/jpeg', 0.86);
+
+      // Simpan dalam RAW_FACE_MAP menggunakan nama normal
+      const normKey = normName(combined);
+      if(normKey.length >= 4){
+        RAW_FACE_MAP[normKey] = dataUrl;
+        RAW_FACE_MAP[combined.toUpperCase()] = dataUrl;
+        newFaces++;
+      }
+    }
+  }
+
+  // Padankan RAW_FACE_MAP ke semua nama dalam SECTIONS
+  matchAllSectionNames();
+
+  saveFaceCache();
+  updateFaceStatus();
+  progressBar.style.width = '100%';
+  setTimeout(()=>{ progressWrap.style.display = 'none'; }, 600);
+
+  // Render semula seksyen aktif
+  const currentTab = document.querySelector('.tab.active');
+  const sec = SECTIONS.find(s=>s.id === currentTab.dataset.id) || SECTIONS[0];
+  renderSection(sec);
+
+  showToast(`✅ Selesai! ${newFaces} potret diekstrak & dipadankan daripada PDF.`);
+}
+
+function matchAllSectionNames(){
+  const allNames = new Set();
+  SECTIONS.forEach(sec=>{
+    if(sec.type === 'roles'){
+      sec.items.forEach(it=>allNames.add(it.name));
+    } else if(sec.type === 'units'){
+      sec.items.forEach(u=>u.people.forEach(p=>allNames.add(p)));
+    } else if(sec.type === 'teams'){
+      sec.items.forEach(t=>{
+        allNames.add(t.penyelia);
+        allNames.add(t.ketua);
+        t.people.forEach(p=>allNames.add(p));
+      });
+    }
+  });
+
+  let matched = 0;
+  allNames.forEach(name=>{
+    const face = findFaceForName(name);
+    if(face){
+      FACE_MAP[name] = face;
+      FACE_MAP[normName(name)] = face;
+      matched++;
+    }
+  });
+  return matched;
+}
+
+/* ---- Event listeners untuk PDF ---- */
+const btnLoadPdf = document.getElementById('btnLoadPdf');
+const pdfInput = document.getElementById('pdfInput');
+const btnClearFaces = document.getElementById('btnClearFaces');
+const dropOverlay = document.getElementById('dropOverlay');
+
+btnLoadPdf.addEventListener('click', ()=>pdfInput.click());
+pdfInput.addEventListener('change', e=>{
+  const file = e.target.files[0];
+  if(file) extractFacesFromPDF(file);
+  pdfInput.value = '';
+});
+
+btnClearFaces.addEventListener('click', ()=>{
+  FACE_MAP = {};
+  RAW_FACE_MAP = {};
+  localStorage.removeItem(FACE_CACHE_KEY);
+  updateFaceStatus();
+  const currentTab = document.querySelector('.tab.active');
+  const sec = SECTIONS.find(s=>s.id === currentTab.dataset.id) || SECTIONS[0];
+  renderSection(sec);
+  showToast('🗑 Cache wajah telah dipadam.');
+});
+
+/* Drag & drop PDF */
+let dragCounter = 0;
+window.addEventListener('dragenter', e=>{
+  e.preventDefault();
+  dragCounter++;
+  dropOverlay.classList.add('show');
+});
+window.addEventListener('dragover', e=>e.preventDefault());
+window.addEventListener('dragleave', e=>{
+  dragCounter--;
+  if(dragCounter <= 0){
+    dragCounter = 0;
+    dropOverlay.classList.remove('show');
+  }
+});
+window.addEventListener('drop', e=>{
+  e.preventDefault();
+  dragCounter = 0;
+  dropOverlay.classList.remove('show');
+  const file = e.dataTransfer.files[0];
+  if(file && (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf'))){
+    extractFacesFromPDF(file);
+  } else {
+    showToast('⚠️ Sila lepaskan fail PDF (crta tes.pdf).');
+  }
+});
+
+/* Toast helper */
+let toastTimer = null;
+function showToast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.classList.remove('show'), 3600);
+}
+
+/* =========================================================
+   5) INIT
+   ========================================================= */
+loadFaceCache();
+renderSection(SECTIONS[0]);
+
+/* =========================================================
+   6) THREE.JS 3D BACKGROUND
+   ========================================================= */
+(function initThree(){
+  if(typeof THREE === 'undefined') return;
+
+  const canvas = document.getElementById('bg');
+  const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+  const scene  = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(55, window.innerWidth/window.innerHeight, 0.1, 1000);
+  camera.position.set(0, 0, 48);
+
+  /* Starfield */
+  const starCount = 1400;
+  const starPos = new Float32Array(starCount * 3);
+  const starCol = new Float32Array(starCount * 3);
+  const palette = [
+    new THREE.Color(0x7dd3fc),
+    new THREE.Color(0xc4b5fd),
+    new THREE.Color(0xffffff),
+    new THREE.Color(0xfcd34d)
+  ];
+
+  for(let i=0;i<starCount;i++){
+    starPos[i*3]     = (Math.random()-.5) * 240;
+    starPos[i*3+1]   = (Math.random()-.5) * 240;
+    starPos[i*3+2]   = (Math.random()-.5) * 240;
+    const c = palette[Math.floor(Math.random()*palette.length)];
+    starCol[i*3] = c.r; starCol[i*3+1] = c.g; starCol[i*3+2] = c.b;
+  }
+  const starGeo = new THREE.BufferGeometry();
+  starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+  starGeo.setAttribute('color',    new THREE.BufferAttribute(starCol, 3));
+  const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({
+    size:0.65, vertexColors:true, transparent:true, opacity:0.85,
+    sizeAttenuation:true, depthWrite:false
+  }));
+  scene.add(stars);
+
+  /* Wireframe icosahedron */
+  const ico = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(16, 1),
+    new THREE.MeshBasicMaterial({color:0x22d3ee, wireframe:true, transparent:true, opacity:0.14})
+  );
+  scene.add(ico);
+
+  /* Outer wireframe sphere */
+  const sphere = new THREE.Mesh(
+    new THREE.SphereGeometry(30, 26, 18),
+    new THREE.MeshBasicMaterial({color:0xa78bfa, wireframe:true, transparent:true, opacity:0.055})
+  );
+  scene.add(sphere);
+
+  /* Glowing rings */
+  const ring1 = new THREE.Mesh(
+    new THREE.TorusGeometry(24, 0.09, 8, 120),
+    new THREE.MeshBasicMaterial({color:0x22d3ee, transparent:true, opacity:0.22})
+  );
+  ring1.rotation.x = Math.PI/2.3;
+  scene.add(ring1);
+
+  const ring2 = new THREE.Mesh(
+    new THREE.TorusGeometry(19, 0.07, 8, 120),
+    new THREE.MeshBasicMaterial({color:0xfbbf24, transparent:true, opacity:0.16})
+  );
+  ring2.rotation.x = Math.PI/1.6;
+  ring2.rotation.y = Math.PI/4;
+  scene.add(ring2);
+
+  const ring3 = new THREE.Mesh(
+    new THREE.TorusGeometry(28, 0.06, 8, 120),
+    new THREE.MeshBasicMaterial({color:0xf472b6, transparent:true, opacity:0.13})
+  );
+  ring3.rotation.x = Math.PI/3.2;
+  ring3.rotation.z = Math.PI/5;
+  scene.add(ring3);
+
+  /* Floating nodes */
+  const nodeGroup = new THREE.Group();
+  const nodeGeo = new THREE.OctahedronGeometry(0.42, 0);
+  for(let i=0;i<46;i++){
+    const mat = new THREE.MeshBasicMaterial({
+      color: palette[i % palette.length],
+      transparent:true, opacity:0.55,
+      wireframe: Math.random() > .5
+    });
+    const m = new THREE.Mesh(nodeGeo, mat);
+    const r = 20 + Math.random()*10;
+    const theta = Math.random()*Math.PI*2;
+    const phi = Math.acos(2*Math.random()-1);
+    m.position.set(
+      r*Math.sin(phi)*Math.cos(theta),
+      r*Math.sin(phi)*Math.sin(theta),
+      r*Math.cos(phi)
+    );
+    m.userData.speed = 0.2 + Math.random()*0.6;
+    m.userData.offset = Math.random()*Math.PI*2;
+    nodeGroup.add(m);
+  }
+  scene.add(nodeGroup);
+
+  /* Pointer parallax */
+  let mx = 0, my = 0, tx = 0, ty = 0;
+  window.addEventListener('mousemove', e=>{
+    tx = (e.clientX / window.innerWidth  - .5) * 2;
+    ty = (e.clientY / window.innerHeight - .5) * 2;
+  });
+  window.addEventListener('touchmove', e=>{
+    if(!e.touches[0]) return;
+    tx = (e.touches[0].clientX / window.innerWidth  - .5) * 2;
+    ty = (e.touches[0].clientY / window.innerHeight - .5) * 2;
+  }, {passive:true});
+
+  /* Scroll depth */
+  let scrollY = 0;
+  window.addEventListener('scroll', ()=>{ scrollY = window.scrollY; }, {passive:true});
+
+  /* Resize */
+  window.addEventListener('resize', ()=>{
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  });
+
+  /* Animation loop */
+  const clock = new THREE.Clock();
+  function animate(){
+    requestAnimationFrame(animate);
+    const t = clock.getElapsedTime();
+
+    mx += (tx - mx) * 0.045;
+    my += (ty - my) * 0.045;
+
+    camera.position.x = mx * 9;
+    camera.position.y = -my * 7 - scrollY * 0.004;
+    camera.lookAt(0, 0, 0);
+
+    ico.rotation.y   = t * 0.11;
+    ico.rotation.x   = t * 0.055;
+    ico.rotation.z   = t * 0.03;
+    ico.scale.setScalar(1 + Math.sin(t*0.7)*0.035);
+
+    sphere.rotation.y = -t * 0.045;
+    sphere.rotation.x =  t * 0.025;
+
+    ring1.rotation.z = t * 0.22;
+    ring1.rotation.y = t * 0.09;
+    ring2.rotation.z = -t * 0.17;
+    ring2.rotation.x = Math.PI/1.6 + Math.sin(t*0.4)*0.14;
+    ring3.rotation.y = t * 0.14;
+    ring3.rotation.z = Math.PI/5 + t * 0.05;
+
+    stars.rotation.y = t * 0.012;
+    stars.rotation.x = t * 0.006;
+
+    nodeGroup.rotation.y = t * 0.06;
+    nodeGroup.children.forEach(n=>{
+      n.rotation.x = t * n.userData.speed;
+      n.rotation.y = t * n.userData.speed * 0.7;
+      n.position.y += Math.sin(t * 0.9 + n.userData.offset) * 0.006;
+      n.scale.setScalar(1 + Math.sin(t*1.3 + n.userData.offset)*0.18);
+    });
+
+    renderer.render(scene, camera);
+  }
+  animate();
+})();
+</script>
+</body>
+</html>
